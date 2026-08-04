@@ -4,6 +4,7 @@ import { SectionContainer } from '../layout/SectionContainer'
 import { SectionHeading } from '../layout/SectionHeading'
 import { ClayCard } from '../primitives/ClayCard'
 import { ToggleGroup } from '../primitives/ToggleGroup'
+import { FastTrackPlanView } from './FastTrackPlanView'
 import { staggerItem } from '../../design/tokens'
 import { caseStudies } from '../../data/caseStudies'
 
@@ -43,6 +44,8 @@ export function CaseStudiesSection() {
           />
         </motion.div>
       </div>
+
+      {filter === 'fast-track' && <FastTrackPlanView />}
 
       <div className="grid gap-4 sm:grid-cols-2">
         {visible.map((c) => (
