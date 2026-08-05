@@ -30,14 +30,14 @@ export function HeroSection() {
           label="Current voluntary attrition"
           value={companyKpis.currentVoluntaryAttrition}
           format={formatPercent}
-          delta={{ label: `Target ${formatPercent(companyKpis.fy26TargetAttrition)}`, isGood: false }}
+          delta={{ label: `Target ${formatPercent(companyKpis.fy26TargetAttrition)}`, isGood: true, icon: false }}
           size="hero"
         />
         <KpiStatTile
           label="Total annual attrition cost"
           value={companyKpis.totalAnnualAttritionCostModel}
           format={formatCurrencyCompact}
-          delta={{ label: `Case brief: ${formatCurrencyCompact(companyKpis.caseBriefStatedCost)}`, isGood: false }}
+          delta={{ label: `Case brief: ${formatCurrencyCompact(companyKpis.caseBriefStatedCost)}`, isGood: true, icon: false }}
           size="hero"
         />
         <KpiStatTile

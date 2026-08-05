@@ -5,9 +5,8 @@ import { springSmooth } from '../../design/tokens'
 const sections = [
   { id: 'hero', label: 'Overview' },
   { id: 'departments', label: 'Departments' },
-  { id: 'pip', label: 'PIP' },
-  { id: 'fast-track', label: 'Fast-Track' },
-  { id: 'acquisition', label: 'Acquisition' },
+  { id: 'pip', label: 'People Investment Program' },
+  { id: 'launchpad', label: 'Launchpad' },
   { id: 'case-studies', label: 'Case Studies' },
   { id: 'assumptions', label: 'Assumptions' },
 ]

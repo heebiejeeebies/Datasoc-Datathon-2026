@@ -3,7 +3,7 @@ export type CaseStudy = {
   whatTheyDid: string
   result: string
   source: string
-  supports: 'fast-track' | 'acquisition' | 'shared'
+  supports: 'launchpad' | 'acquisition' | 'shared'
   role: 'benchmark' | 'context'
 }
 
@@ -13,7 +13,7 @@ export const caseStudies: CaseStudy[] = [
     whatTheyDid: "Replaced annual reviews with 'Check-In': quarterly goals, ongoing manager feedback, compensation decoupled into a separate annual step.",
     result: '30% reduction in voluntary attrition since 2012; saved ~80,000 manager-hours/year (~40 FTE equivalent).',
     source: 'Fast Company; CMI case study (2020); What Matters (Check-In case study)',
-    supports: 'fast-track',
+    supports: 'launchpad',
     role: 'benchmark',
   },
   {
@@ -21,7 +21,7 @@ export const caseStudies: CaseStudy[] = [
     whatTheyDid: "Replaced annual ratings/rankings with frequent 'performance snapshots' and informal check-ins.",
     result: 'Prior annual-ratings process consumed an estimated ~2 million hours/year firm-wide in preparation and calibration time.',
     source: 'Deloitte Global Human Capital Trends (2015); Harvard Business Review, Buckingham & Goodall',
-    supports: 'fast-track',
+    supports: 'launchpad',
     role: 'benchmark',
   },
   {
@@ -29,7 +29,7 @@ export const caseStudies: CaseStudy[] = [
     whatTheyDid: "Removed forced ranking; introduced 'PD@GE' app for real-time feedback and ongoing touchpoints.",
     result: 'Reported improvements in employee engagement, speed of innovation and time-to-market (no $ figure disclosed).',
     source: 'Deloitte Global Human Capital Trends (2017)',
-    supports: 'fast-track',
+    supports: 'launchpad',
     role: 'benchmark',
   },
   {
@@ -37,7 +37,7 @@ export const caseStudies: CaseStudy[] = [
     whatTheyDid: 'Abolished forced stack-ranking (FY2014).',
     result: 'Engagement and voluntary attrition metrics improved within two review cycles of abolition.',
     source: 'Work Forward (2025), summarising Goodall/HBR research',
-    supports: 'fast-track',
+    supports: 'launchpad',
     role: 'benchmark',
   },
   {
@@ -45,7 +45,7 @@ export const caseStudies: CaseStudy[] = [
     whatTheyDid: "Introduced skills-based fast-track promotion via regular 'check-ins', irrespective of seniority — the closest direct precedent for NovaCorp's proposed model.",
     result: 'Qualitative: "transformed our promotion practice"; reported a steadier pipeline of internal talent and reduced flight risk from unclear progression (no $ figure disclosed).',
     source: 'FM Magazine / AICPA & CIMA (2020)',
-    supports: 'fast-track',
+    supports: 'launchpad',
     role: 'benchmark',
   },
   {
@@ -53,7 +53,7 @@ export const caseStudies: CaseStudy[] = [
     whatTheyDid: 'Career-ladder / job-architecture redesign engagement (used for A14).',
     result: 'Typical cost: $50,000-$200,000 for a company-wide redesign.',
     source: 'FixAgile, 2026',
-    supports: 'fast-track',
+    supports: 'launchpad',
     role: 'benchmark',
   },
   {
@@ -61,7 +61,7 @@ export const caseStudies: CaseStudy[] = [
     whatTheyDid: 'Enterprise change-management / OCM program for an HR-process change (used for A15).',
     result: 'Typical cost: $250,000-$1,500,000+ depending on scale; a single-process change sits toward the lower end of this range.',
     source: 'ConsultFees, 2026',
-    supports: 'fast-track',
+    supports: 'launchpad',
     role: 'benchmark',
   },
   {
@@ -69,7 +69,7 @@ export const caseStudies: CaseStudy[] = [
     whatTheyDid: 'Performance-management / promotion-tracking software (used for A18).',
     result: 'Typical cost: $4-$12 per employee per month for a mid-to-large enterprise deployment.',
     source: 'HR Performance Solutions, 2026; PerformYard, 2026',
-    supports: 'fast-track',
+    supports: 'launchpad',
     role: 'benchmark',
   },
   {

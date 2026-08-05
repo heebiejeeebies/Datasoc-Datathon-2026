@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pipCalc, fastTrackCalc, acquisitionCalc } from './calculations'
+import { pipCalc, launchpadCalc, acquisitionCalc } from './calculations'
 
 describe('pipCalc', () => {
   it('reproduces the workbook base case (0.9pp / 1.00x)', () => {
@@ -12,7 +12,7 @@ describe('pipCalc', () => {
   })
 })
 
-describe('fastTrackCalc', () => {
+describe('launchpadCalc', () => {
   it.each([
     [0.05, 8_019_200, 30_850_320, 0.13],
     [0.075, 12_028_800, 48_893_520, 0.08],
@@ -22,14 +22,14 @@ describe('fastTrackCalc', () => {
     [0.25, 40_096_000, 175_195_920, 0.02],
     [0.3, 48_115_200, 211_282_320, 0.02],
   ])('matches the workbook sensitivity row for %p reduction', (pct, fullRunRate, netBenefit, payback) => {
-    const r = fastTrackCalc(pct)
+    const r = launchpadCalc(pct)
     expect(r.fullRunRateSavings).toBeCloseTo(fullRunRate, 0)
     expect(r.fiveYearNetBenefit).toBeCloseTo(netBenefit, 0)
     expect(r.approxPaybackYears).toBeCloseTo(payback, 2)
   })
 
   it('matches the base-case 5-year ROI and cumulative cash flow', () => {
-    const r = fastTrackCalc(0.1)
+    const r = launchpadCalc(0.1)
     expect(r.fiveYearRoi).toBeCloseTo(12.784, 2)
     expect(r.cumulativeCashFlow[0]).toBeCloseTo(6_239_984, 0)
     expect(r.cumulativeCashFlow[1]).toBeCloseTo(21_414_168, 0)

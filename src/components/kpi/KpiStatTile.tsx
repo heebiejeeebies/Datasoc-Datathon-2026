@@ -5,7 +5,7 @@ import { ProxyFlagBadge } from '../primitives/ProxyFlagBadge'
 import { staggerItem } from '../../design/tokens'
 import { motion } from 'motion/react'
 
-type Delta = { label: string; isGood: boolean }
+type Delta = { label: string; isGood: boolean; icon?: boolean }
 
 type KpiStatTileProps = {
   label: string
@@ -34,7 +34,7 @@ export function KpiStatTile({ label, value, format, delta, proxyFlag, size = 'de
             className="mt-2 flex items-center gap-1 text-xs font-medium"
             style={{ color: delta.isGood ? 'var(--color-status-good-ink)' : 'var(--color-status-bad-ink)' }}
           >
-            {delta.isGood ? <TrendingUp size={14} aria-hidden /> : <TrendingDown size={14} aria-hidden />}
+            {delta.icon !== false && (delta.isGood ? <TrendingUp size={14} aria-hidden /> : <TrendingDown size={14} aria-hidden />)}
             {delta.label}
           </p>
         )}

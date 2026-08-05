@@ -1,4 +1,4 @@
-export type FastTrackPlanStep = {
+export type LaunchpadPlanStep = {
   step: number
   title: string
   novaCorpAction: string
@@ -10,14 +10,14 @@ export type FastTrackPlanStep = {
   caveat?: string
 }
 
-export type FastTrackPlanSummaryRow = {
+export type LaunchpadPlanSummaryRow = {
   stage: string
   caseStudyLink: string
 }
 
-export const fastTrackPlanTitle = 'Fast-track high performers into a defined career outcome'
+export const launchpadPlanTitle = 'Fast-track high performers into a defined career outcome'
 
-export const fastTrackPlanSteps: FastTrackPlanStep[] = [
+export const launchpadPlanSteps: LaunchpadPlanStep[] = [
   {
     step: 1,
     title: 'Flag Outstanding Talent',
@@ -75,7 +75,7 @@ export const fastTrackPlanSteps: FastTrackPlanStep[] = [
   },
 ]
 
-export const fastTrackPlanSummary: FastTrackPlanSummaryRow[] = [
+export const launchpadPlanSummary: LaunchpadPlanSummaryRow[] = [
   { stage: 'Flag Talent', caseStudyLink: 'Adobe: quarterly Check-ins replace slow annual reviews' },
   { stage: 'Career Check-in', caseStudyLink: 'Adobe: expectations, feedback and development' },
   { stage: 'Panel Review', caseStudyLink: 'Goldman Sachs: broad feedback from multiple colleagues' },

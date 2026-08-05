@@ -1,10 +1,10 @@
 import { companyKpis } from '../data/kpis'
 import { pipCoreCase } from '../data/pip'
-import { fastTrackOneTimeCosts, fastTrackRecurring, fastTrackBenefit } from '../data/fastTrack'
+import { launchpadOneTimeCosts, launchpadRecurring, launchpadBenefit } from '../data/launchpad'
 import { acquisitionOneTimeCost, acquisitionYear1Costs, acquisitionBenefit } from '../data/acquisition'
 
 // ---------------------------------------------------------------------------
-// PIP (People Investment Programme)
+// PIP (People Investment Program)
 // ---------------------------------------------------------------------------
 // Verified against the workbook's own base case (0.9pp / 1.00x):
 // 12,003 headcount x 0.009 x $128,000 x 1.00 = $13,827,456 (exact match).
@@ -34,18 +34,18 @@ export function pipCalc(reductionPp: number, multiplier: number) {
 }
 
 // ---------------------------------------------------------------------------
-// Fast-Track Promotion Redesign
+// Launchpad Promotion Redesign
 // ---------------------------------------------------------------------------
 // Verified against every row of the workbook's attribution sensitivity table
 // (5%-30%) to the dollar, including the 5-year cumulative cash flow.
-export function fastTrackCalc(
+export function launchpadCalc(
   reductionPct: number,
-  baselineCost: number = fastTrackBenefit.totalCompanyAttritionCost,
+  baselineCost: number = launchpadBenefit.totalCompanyAttritionCost,
 ) {
   const fullRunRateSavings = baselineCost * reductionPct
-  const year1Savings = fullRunRateSavings * fastTrackBenefit.year1RealisedPct
-  const recurringCost = fastTrackRecurring.totalAnnualRecurringCost
-  const oneTimeCost = fastTrackOneTimeCosts.total
+  const year1Savings = fullRunRateSavings * launchpadBenefit.year1RealisedPct
+  const recurringCost = launchpadRecurring.totalAnnualRecurringCost
+  const oneTimeCost = launchpadOneTimeCosts.total
 
   const year1Net = year1Savings - oneTimeCost - recurringCost
   const steadyStateAnnualNet = fullRunRateSavings - recurringCost

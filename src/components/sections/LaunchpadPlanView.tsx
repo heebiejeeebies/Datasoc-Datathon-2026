@@ -3,16 +3,16 @@ import { CircleAlert } from 'lucide-react'
 import { ClayCard } from '../primitives/ClayCard'
 import { SensitivityTable } from '../charts/SensitivityTable'
 import { staggerContainer, staggerItem } from '../../design/tokens'
-import { fastTrackPlanTitle, fastTrackPlanSteps, fastTrackPlanSummary } from '../../data/fastTrackPlan'
+import { launchpadPlanTitle, launchpadPlanSteps, launchpadPlanSummary } from '../../data/launchpadPlan'
 
-export function FastTrackPlanView() {
+export function LaunchpadPlanView() {
   return (
     <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="mb-8 flex flex-col gap-4">
       <motion.h3 variants={staggerItem} className="text-lg font-semibold text-[var(--color-ink)]">
-        {fastTrackPlanTitle}
+        {launchpadPlanTitle}
       </motion.h3>
 
-      {fastTrackPlanSteps.map((step) => (
+      {launchpadPlanSteps.map((step) => (
         <motion.div key={step.step} variants={staggerItem}>
           <ClayCard padding="lg">
             <div className="flex gap-4">
@@ -75,7 +75,7 @@ export function FastTrackPlanView() {
         <ClayCard padding="lg">
           <h4 className="mb-4 text-sm font-semibold text-[var(--color-ink)]">Summary</h4>
           <SensitivityTable
-            rows={fastTrackPlanSummary}
+            rows={launchpadPlanSummary}
             isBaseRow={() => false}
             columns={[
               { header: 'Strategy stage', accessor: (r) => r.stage },

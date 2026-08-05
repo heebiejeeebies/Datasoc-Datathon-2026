@@ -4,11 +4,11 @@ import { SectionContainer } from '../layout/SectionContainer'
 import { SectionHeading } from '../layout/SectionHeading'
 import { ClayCard } from '../primitives/ClayCard'
 import { ToggleGroup } from '../primitives/ToggleGroup'
-import { FastTrackPlanView } from './FastTrackPlanView'
+import { LaunchpadPlanView } from './LaunchpadPlanView'
 import { staggerContainer, staggerItem } from '../../design/tokens'
 import { caseStudies } from '../../data/caseStudies'
 
-type Filter = 'all' | 'fast-track' | 'acquisition'
+type Filter = 'all' | 'launchpad' | 'acquisition'
 
 export function CaseStudiesSection() {
   const [filter, setFilter] = useState<Filter>('all')
@@ -38,14 +38,12 @@ export function CaseStudiesSection() {
             onChange={setFilter}
             options={[
               { value: 'all', label: 'All' },
-              { value: 'fast-track', label: 'Fast-Track' },
+              { value: 'launchpad', label: 'Launchpad' },
               { value: 'acquisition', label: 'Acquisition' },
             ]}
           />
         </motion.div>
       </div>
-
-      {filter === 'fast-track' && <FastTrackPlanView />}
 
       <motion.div
         key={filter}
@@ -75,6 +73,12 @@ export function CaseStudiesSection() {
           </motion.div>
         ))}
       </motion.div>
+
+      {filter === 'launchpad' && (
+        <div className="mt-8">
+          <LaunchpadPlanView />
+        </div>
+      )}
     </SectionContainer>
   )
 }

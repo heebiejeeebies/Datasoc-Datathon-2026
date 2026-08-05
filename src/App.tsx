@@ -3,8 +3,7 @@ import { AppShell } from './components/layout/AppShell'
 import { HeroSection } from './components/sections/HeroSection'
 import { DepartmentSection } from './components/sections/DepartmentSection'
 import { PipSection } from './components/sections/PipSection'
-import { FastTrackSection } from './components/sections/FastTrackSection'
-import { AcquisitionSection } from './components/sections/AcquisitionSection'
+import { LaunchpadSection } from './components/sections/LaunchpadSection'
 import { CaseStudiesSection } from './components/sections/CaseStudiesSection'
 import { AssumptionsSection } from './components/sections/AssumptionsSection'
 
@@ -15,8 +14,7 @@ function App() {
         <HeroSection />
         <DepartmentSection />
         <PipSection />
-        <FastTrackSection />
-        <AcquisitionSection />
+        <LaunchpadSection />
         <CaseStudiesSection />
         <AssumptionsSection />
       </AppShell>

@@ -7,6 +7,7 @@ import { AnimatedNumber } from '../primitives/AnimatedNumber'
 import { StatusStat } from '../primitives/StatusStat'
 import { LeverSlider } from '../controls/LeverSlider'
 import { SensitivityHeatmap } from '../charts/SensitivityHeatmap'
+import { AcquisitionSubsection } from './AcquisitionSubsection'
 import { staggerItem } from '../../design/tokens'
 import { pipCalc } from '../../lib/calculations'
 import { nearestIndex } from '../../lib/nearest'
@@ -31,7 +32,7 @@ export function PipSection() {
     <SectionContainer id="pip" className="mx-auto max-w-6xl px-6 py-16">
       <SectionHeading
         eyebrow="Programme 1"
-        title="People Investment Programme (PIP)"
+        title="People Investment Program"
         accent="lavender"
         description="Models the return on the $47M PIP against the FY2026 attrition target (<9.5%, vs FY2025 actual 10.4%). Adjust the levers below to test your own scenario."
       />
@@ -88,9 +89,9 @@ export function PipSection() {
               Sensitivity: annual savings ($M) by reduction × multiplier
             </h3>
             <p className="mb-5 text-xs text-[var(--color-ink-muted)]">
-              Workbook's own precomputed scenarios. The live lever above uses the same base-case formula
-              (headcount × pp × salary × multiplier) continuously, so it may differ slightly from a couple of preset
-              rows due to underlying model rounding.
+              Workbook's own precomputed scenarios — click any cell to set the levers to that scenario. The live
+              lever above uses the same base-case formula (headcount × pp × salary × multiplier) continuously, so it
+              may differ slightly from a couple of preset rows due to underlying model rounding.
             </p>
             <SensitivityHeatmap
               rowLabels={pipSensitivityRows.map((r) => formatPercent(r.reductionPp))}
@@ -101,10 +102,16 @@ export function PipSection() {
               valueFormatter={(v) => `$${v.toFixed(1)}M`}
               rowAxisLabel="Reduction (pp)"
               colAxisLabel="Replacement-cost multiplier"
+              onCellSelect={(row, col) => {
+                setReductionPp(pipSensitivityRows[row].reductionPp)
+                setMultiplier(pipMultiplierCols[col])
+              }}
             />
           </ClayCard>
         </motion.div>
       </div>
+
+      <AcquisitionSubsection />
     </SectionContainer>
   )
 }

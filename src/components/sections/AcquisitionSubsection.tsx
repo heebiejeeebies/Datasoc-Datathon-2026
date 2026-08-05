@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { CircleAlert } from 'lucide-react'
-import { SectionContainer } from '../layout/SectionContainer'
 import { SectionHeading } from '../layout/SectionHeading'
 import { ClayCard } from '../primitives/ClayCard'
 import { AnimatedNumber } from '../primitives/AnimatedNumber'
@@ -17,7 +16,7 @@ import { formatCurrencyCompact, formatCurrency, formatPercent } from '../../lib/
 
 type Scenario = 'target' | 'conservative'
 
-export function AcquisitionSection() {
+export function AcquisitionSubsection() {
   const [costPerHead, setCostPerHead] = useState<number>(acquisitionBaseCostPerHead)
   const [scenario, setScenario] = useState<Scenario>('target')
 
@@ -27,9 +26,9 @@ export function AcquisitionSection() {
   const paybackMonths = scenario === 'target' ? result.paybackMonthsTarget : result.paybackMonthsConservative
 
   return (
-    <SectionContainer id="acquisition" className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mt-16">
       <SectionHeading
-        eyebrow="Programme 3"
+        eyebrow="Programme 1b"
         title="Acquisition Integration ROI"
         accent="sky"
         description="A structured onboarding + buddy programme for Entity_C's active workforce, benchmarked against NovaCorp's own Entity_A and Entity_B outcomes — the strongest-evidenced case in this model."
@@ -115,7 +114,7 @@ export function AcquisitionSection() {
           </ClayCard>
         </motion.div>
       </div>
-    </SectionContainer>
+    </div>
   )
 }
 

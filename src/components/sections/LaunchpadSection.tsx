@@ -10,27 +10,38 @@ import { LeverSlider } from '../controls/LeverSlider'
 import { CashFlowChart } from '../charts/CashFlowChart'
 import { SensitivityTable } from '../charts/SensitivityTable'
 import { staggerItem } from '../../design/tokens'
-import { fastTrackCalc } from '../../lib/calculations'
-import { fastTrackBenefit, fastTrackBaseReductionPct, fastTrackSensitivity } from '../../data/fastTrack'
+import { launchpadCalc } from '../../lib/calculations'
+import { launchpadBenefit, launchpadBaseReductionPct, launchpadSensitivity } from '../../data/launchpad'
 import { companyKpis } from '../../data/kpis'
 import { formatCurrencyCompact, formatPercent, formatYears } from '../../lib/format'
 
 type Baseline = 'model' | 'case-brief'
 
-export function FastTrackSection() {
-  const [reductionPct, setReductionPct] = useState<number>(fastTrackBaseReductionPct)
+const REDUCTION_MIN = 0.05
+const REDUCTION_MAX = 0.3
+
+// Fixed y-axis ceiling (headroom above the largest possible 5-year cumulative
+// cash flow, at max lever + the larger "model" baseline) so the chart's
+// height actually moves as the lever changes, rather than autoscaling to fit
+// the line every time and always looking like the same shape.
+const CASH_FLOW_DOMAIN_MAX =
+  launchpadCalc(REDUCTION_MAX, launchpadBenefit.totalCompanyAttritionCost).cumulativeCashFlow[4] * 1.08
+
+export function LaunchpadSection() {
+  const [reductionPct, setReductionPct] = useState<number>(launchpadBaseReductionPct)
   const [baseline, setBaseline] = useState<Baseline>('model')
 
-  const baselineCost = baseline === 'model' ? fastTrackBenefit.totalCompanyAttritionCost : companyKpis.caseBriefStatedCost
-  const result = fastTrackCalc(reductionPct, baselineCost)
+  const baselineCost =
+    baseline === 'model' ? launchpadBenefit.totalCompanyAttritionCost : companyKpis.caseBriefStatedCost
+  const result = launchpadCalc(reductionPct, baselineCost)
 
   const cashFlowData = result.cumulativeCashFlow.map((v, i) => ({ year: i + 1, cumulativeCashFlow: v }))
 
   return (
-    <SectionContainer id="fast-track" className="mx-auto max-w-6xl px-6 py-16">
+    <SectionContainer id="launchpad" className="mx-auto max-w-6xl px-6 py-16">
       <SectionHeading
         eyebrow="Programme 2"
-        title="Fast-Track Promotion Redesign"
+        title="Launchpad"
         accent="peach"
         description="A 3-stage, 3-month review cycle replacing tenure-based promotion. Costs and benefit assumptions are cited on the Case Studies tab."
       />
@@ -41,7 +52,7 @@ export function FastTrackSection() {
             <div>
               <p className="mb-2 text-sm font-medium text-[var(--color-ink)]">Attrition cost baseline</p>
               <ToggleGroup<Baseline>
-                layoutId="fast-track-baseline"
+                layoutId="launchpad-baseline"
                 value={baseline}
                 onChange={setBaseline}
                 options={[
@@ -54,12 +65,12 @@ export function FastTrackSection() {
             <LeverSlider
               label="Attrition reduction attributable to this lever"
               value={reductionPct}
-              min={0.05}
-              max={0.3}
+              min={REDUCTION_MIN}
+              max={REDUCTION_MAX}
               step={0.005}
               formatValue={formatPercent}
               onChange={setReductionPct}
-              description="Share of Adobe's observed 30% voluntary-attrition reduction after a comparable performance-management redesign."
+              description="Share of a comparable case study's observed 30% voluntary-attrition reduction after a similar performance-management redesign."
             />
 
             <div className="mt-1 grid grid-cols-2 gap-4 border-t border-[var(--color-clay-line)] pt-6">
@@ -83,7 +94,7 @@ export function FastTrackSection() {
           <ClayCard padding="lg" className="h-full">
             <h3 className="mb-4 text-sm font-semibold text-[var(--color-ink)]">5-year cumulative cash flow</h3>
             <ChartTableToggle
-              chart={<CashFlowChart data={cashFlowData} />}
+              chart={<CashFlowChart data={cashFlowData} domainMax={CASH_FLOW_DOMAIN_MAX} />}
               table={
                 <SensitivityTable
                   rows={cashFlowData}
@@ -101,11 +112,11 @@ export function FastTrackSection() {
             />
 
             <h3 className="mt-8 mb-4 text-sm font-semibold text-[var(--color-ink)]">
-              Sensitivity: attribution scenarios (% of Adobe's 30% observed reduction)
+              Sensitivity: attribution scenarios (% of a comparable case study's 30% observed reduction)
             </h3>
             <SensitivityTable
-              rows={fastTrackSensitivity}
-              isBaseRow={(r) => r.reductionPct === fastTrackBaseReductionPct}
+              rows={launchpadSensitivity}
+              isBaseRow={(r) => r.reductionPct === launchpadBaseReductionPct}
               isActiveRow={(r) => Math.abs(r.reductionPct - reductionPct) < 0.0125}
               columns={[
                 { header: 'Reduction %', accessor: (r) => formatPercent(r.reductionPct) },

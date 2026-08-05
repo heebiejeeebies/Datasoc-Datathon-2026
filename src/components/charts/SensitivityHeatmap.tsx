@@ -12,6 +12,8 @@ type SensitivityHeatmapProps = {
   valueFormatter: (v: number) => string
   rowAxisLabel: string
   colAxisLabel: string
+  /** Lets a cell drive the levers that produced this grid, not just reflect them. */
+  onCellSelect?: (rowIdx: number, colIdx: number) => void
 }
 
 export function SensitivityHeatmap({
@@ -23,6 +25,7 @@ export function SensitivityHeatmap({
   valueFormatter,
   rowAxisLabel,
   colAxisLabel,
+  onCellSelect,
 }: SensitivityHeatmapProps) {
   const flat = cellValues.flat()
   const min = Math.min(...flat)
@@ -64,21 +67,29 @@ export function SensitivityHeatmap({
                   const bg = sequentialScale(value, min, max)
                   const lightText = sequentialTextIsLight(value, min, max)
                   return (
-                    <motion.div
+                    <motion.button
                       key={`${rowIdx}-${colIdx}`}
-                      className="relative flex aspect-[4/3] items-center justify-center rounded-clay-sm text-xs font-semibold"
+                      type="button"
+                      onClick={() => onCellSelect?.(rowIdx, colIdx)}
+                      disabled={!onCellSelect}
+                      className="relative flex aspect-[4/3] items-center justify-center rounded-clay-sm text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-wash-sky-ink)] disabled:cursor-default"
                       style={{
                         background: bg,
                         color: lightText ? '#fff' : 'var(--color-ink)',
-                        outline: isBase ? '2px solid var(--color-ink)' : isActive ? '2px solid var(--color-wash-sky-ink)' : 'none',
-                        outlineOffset: -2,
+                        boxShadow: isBase
+                          ? 'inset 0 0 0 2px var(--color-ink)'
+                          : isActive
+                            ? 'inset 0 0 0 2px var(--color-wash-sky-ink)'
+                            : 'none',
+                        cursor: onCellSelect ? 'pointer' : 'default',
                       }}
-                      whileHover={{ scale: 1.06 }}
+                      whileHover={onCellSelect ? { scale: 1.06 } : undefined}
+                      whileTap={onCellSelect ? { scale: 0.94 } : undefined}
                       transition={springSnappy}
                       title={`${rowLabel} x ${colLabels[colIdx]}: ${valueFormatter(value)}`}
                     >
                       {valueFormatter(value)}
-                    </motion.div>
+                    </motion.button>
                   )
                 })}
               </Fragment>

@@ -1,4 +1,4 @@
-export const fastTrackOneTimeCosts = {
+export const launchpadOneTimeCosts = {
   benchmarkingResearch: 30_000,
   careerFrameworkRedesign: 125_000,
   changeManagementRollout: 400_000,
@@ -6,13 +6,13 @@ export const fastTrackOneTimeCosts = {
   total: 915_000,
 } as const
 
-export const fastTrackRecurring = {
+export const launchpadRecurring = {
   softwareCostPerEmployeePerMonth: 6.0,
   totalActiveHeadcount: 12_003,
   totalAnnualRecurringCost: 864_216,
 } as const
 
-export const fastTrackBenefit = {
+export const launchpadBenefit = {
   totalCompanyAttritionCost: 160_384_000,
   expectedAttritionReductionBaseCase: 0.1,
   fullRunRateAnnualSavings: 16_038_400,
@@ -31,7 +31,7 @@ export type CashFlowYear = {
   cumulativeCashFlow: number
 }
 
-export const fastTrackCashFlow: CashFlowYear[] = [
+export const launchpadCashFlow: CashFlowYear[] = [
   {
     year: 1,
     oneTimeCosts: 915_000,
@@ -74,7 +74,7 @@ export const fastTrackCashFlow: CashFlowYear[] = [
   },
 ]
 
-export const fastTrackReturnMetrics = {
+export const launchpadReturnMetrics = {
   approxPaybackYears: 0.06,
   fiveYearNetBenefit: 66_936_720,
   fiveYearRoi: 12.784,
@@ -82,7 +82,7 @@ export const fastTrackReturnMetrics = {
 } as const
 
 // Sensitivity: attribution scenarios (% of Adobe's 30% observed reduction)
-export const fastTrackSensitivity: {
+export const launchpadSensitivity: {
   reductionPct: number
   fullRunRateSavings: number
   fiveYearNetBenefit: number
@@ -97,4 +97,4 @@ export const fastTrackSensitivity: {
   { reductionPct: 0.3, fullRunRateSavings: 48_115_200, fiveYearNetBenefit: 211_282_320, approxPaybackYears: 0.02 },
 ]
 
-export const fastTrackBaseReductionPct = 0.1
+export const launchpadBaseReductionPct = 0.1

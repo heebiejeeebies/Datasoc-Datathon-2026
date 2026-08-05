@@ -7,9 +7,11 @@ const lineColor = categorical[0]
 
 type CashFlowChartProps = {
   data: { year: number; cumulativeCashFlow: number }[]
+  /** Fixed y-axis ceiling so the line's height genuinely moves as the lever changes, instead of the axis rescaling to fit the data every time. */
+  domainMax: number
 }
 
-export function CashFlowChart({ data }: CashFlowChartProps) {
+export function CashFlowChart({ data, domainMax }: CashFlowChartProps) {
   return (
     <div className="h-[320px] w-full">
       <ResponsiveContainer width="100%" height="100%">
@@ -29,6 +31,7 @@ export function CashFlowChart({ data }: CashFlowChartProps) {
             tickLine={false}
           />
           <YAxis
+            domain={[0, domainMax]}
             tickFormatter={(v) => formatCurrencyCompact(v)}
             tick={{ fill: 'var(--color-ink-muted)', fontSize: 12 }}
             axisLine={false}
