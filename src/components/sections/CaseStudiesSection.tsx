@@ -5,7 +5,7 @@ import { SectionHeading } from '../layout/SectionHeading'
 import { ClayCard } from '../primitives/ClayCard'
 import { ToggleGroup } from '../primitives/ToggleGroup'
 import { FastTrackPlanView } from './FastTrackPlanView'
-import { staggerItem } from '../../design/tokens'
+import { staggerContainer, staggerItem } from '../../design/tokens'
 import { caseStudies } from '../../data/caseStudies'
 
 type Filter = 'all' | 'fast-track' | 'acquisition'
@@ -47,7 +47,13 @@ export function CaseStudiesSection() {
 
       {filter === 'fast-track' && <FastTrackPlanView />}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <motion.div
+        key={filter}
+        initial="hidden"
+        animate="visible"
+        variants={staggerContainer}
+        className="grid gap-4 sm:grid-cols-2"
+      >
         {visible.map((c) => (
           <motion.div key={c.company + c.result} variants={staggerItem}>
             <ClayCard padding="md" className="flex h-full flex-col gap-2">
@@ -68,7 +74,7 @@ export function CaseStudiesSection() {
             </ClayCard>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
     </SectionContainer>
   )
 }
