@@ -4,7 +4,7 @@ import { launchpadOneTimeCosts, launchpadRecurring, launchpadBenefit } from '../
 import { acquisitionOneTimeCost, acquisitionYear1Costs, acquisitionBenefit } from '../data/acquisition'
 
 // ---------------------------------------------------------------------------
-// PIP (People Investment Program)
+// PIP (People Integration Programme)
 // ---------------------------------------------------------------------------
 // Verified against the workbook's own base case (0.9pp / 1.00x):
 // 12,003 headcount x 0.009 x $128,000 x 1.00 = $13,827,456 (exact match).

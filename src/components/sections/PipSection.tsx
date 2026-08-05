@@ -32,7 +32,7 @@ export function PipSection() {
     <SectionContainer id="pip" className="mx-auto max-w-6xl px-6 py-16">
       <SectionHeading
         eyebrow="Programme 1"
-        title="People Investment Program"
+        title="People Integration Programme"
         accent="lavender"
         description="Models the return on the $47M PIP against the FY2026 attrition target (<9.5%, vs FY2025 actual 10.4%). Adjust the levers below to test your own scenario."
       />
